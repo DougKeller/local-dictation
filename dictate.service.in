@@ -1,0 +1,8 @@
+[Unit]
+Description=Hold-Alt dictation (local Parakeet speech-to-text)
+
+[Service]
+ExecStart=@VENV@/bin/python @REPO@/dictate.py
+Environment=HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3

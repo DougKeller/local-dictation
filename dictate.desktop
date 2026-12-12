@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Dictate (hold Alt to talk)
+Comment=Local speech-to-text; starts the dictate user service
+Exec=systemctl --user restart dictate.service
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
