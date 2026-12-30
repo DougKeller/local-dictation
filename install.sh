@@ -13,8 +13,10 @@ if [[ "${XDG_SESSION_TYPE:-x11}" != "x11" ]]; then
 fi
 
 missing=()
-for pkg in python3-venv python3-gi python3-gi-cairo python3-cairo python3-xlib \
-           gir1.2-gtk-3.0 libportaudio2 libnotify-bin; do
+# python3-dev and gcc: evdev (pynput's Linux backend) has no binary wheels, so
+# pip compiles its C extension against Python.h.
+for pkg in python3-venv python3-dev gcc python3-gi python3-gi-cairo python3-cairo \
+           python3-xlib gir1.2-gtk-3.0 libportaudio2 libnotify-bin; do
   dpkg -s "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
 done
 if ((${#missing[@]})); then
